@@ -3,20 +3,24 @@ library(readxl)
 library(scales)
 library(glue)
 
-fn <- "us-petrol-status-weekly.xls"
+# Updated 11 December 2026 so different from the version in the blog earlier in
+# 2026, because EIA changed the location and some aspects of the file format
+# (xlsx, column name changes)
+
+fn <- "us-petrol-status-weekly.xlsx"
 
 download.file(
-  "https://ir.eia.gov/wpsr/psw01.xls",
+  "https://ir.eia.gov/wpsr/psw01.2.xlsx",
   fn,
   mode = "wb"
 )
 
 us_stocks <- read_excel(fn, sheet = "Data 1", skip = 2) |>
   rename(
-    crude = `Weekly U.S. Ending Stocks of Crude Oil  (Thousand Barrels)`,
-    crude_spr = `Weekly U.S. Ending Stocks of Crude Oil in SPR  (Thousand Barrels)`,
-    gasoline = `Weekly U.S. Ending Stocks of Total Gasoline  (Thousand Barrels)`,
-    diesel = `Weekly U.S. Ending Stocks of Distillate Fuel Oil  (Thousand Barrels)`,
+    crude = `Weekly U.S. Ending Stocks of Crude Oil  (thousand barrels)`,
+    crude_spr = `Weekly U.S. Ending Stocks of Crude Oil in SPR  (thousand barrels)`,
+    gasoline = `Weekly U.S. Ending Stocks of Total Gasoline  (thousand barrels)`,
+    diesel = `Weekly U.S. Ending Stocks of Distillate Fuel Oil  (thousand barrels)`,
     date = Date
   )
 
