@@ -112,7 +112,7 @@ In trying to draw a meaningful electorate choropleth map for Australia I first t
 
 So instead of a cartogram, I've opted instead for a bunch of call-outs of the five largest cities. Here we can see the two-party-preferred *votes* in the 2016 election:
 
-<a href = '/img/0146-2pp-votes-2016.svg' target="_blank"><img src='/img/0146-2pp-votes-2016.png' width='100%'></a>
+<img src='/img/0146-2pp-votes-2016.png' width='100%'>
 
 *Clicking on the image will open a scalable vector graphics version in a new tab.*
 
@@ -126,15 +126,15 @@ So, here's how this mapping approach looks with today's issue of interest, divis
 
 In 2010, we see the ALP under Julia Gillard taking a thumping and retaining government only as a minority in the House, with support from three independents and an Australian Green. Counter-swings to the ALP in the Melbourne and Adelaide areas (the two call-outs at the bottom of the map) saved the ALP from an outright loss:
 
-<a href = '/img/0146-2pp-swing-2010.svg' target="_blank"><img src='/img/0146-2pp-swing-2010.png' width='100%'></a>
+<img src='/img/0146-2pp-swing-2010.png' width='100%'>
 
 Then we see ALP under Kevin Rudd comprehensively losing their remaining wafer-thin hold of government nearly across the board in 2013. The average swing here was less than that against Howard in 1998, but the government had no buffer at all so the result was a clear win for the Liberal-National Coalition under Tony Abbott:
 
-<a href = '/img/0146-2pp-swing-2013.svg' target="_blank"><img src='/img/0146-2pp-swing-2013.png' width='100%'></a>
+<img src='/img/0146-2pp-swing-2013.png' width='100%'>
 
 Then in 2016 we saw most areas swing back, with Malcolm Turnbull's narrow retain on government already mentioned:
 
-<a href = '/img/0146-2pp-swing-2016.svg' target="_blank"><img src='/img/0146-2pp-swing-2016.png' width='100%'></a>
+<img src='/img/0146-2pp-swing-2016.png' width='100%'>
 
 The `ozfedelect` package includes a function that does all the grunt work of these maps, so the end-user code that produces them is extremely simple:
 
