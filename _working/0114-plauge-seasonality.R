@@ -1,16 +1,17 @@
 library(tidyverse)
 library(scales)
-library(openxlsx)
+library(readxl)
 library(directlabels)
 library(forcats)
 library(RColorBrewer)
 library(stringr)
 library(tweenr)
-
+library(frs)
 #========download and prepare data=========
+
 download.file("https://github.com/ellisp/ellisp.github.io/raw/master/data/plague-mortality.xlsx",
-              destfile = "plauge-mortality.xlsx", mode = "wb")
-orig <- read.xlsx("plague-mortality.xlsx", sheet = "data")
+              destfile = "plague-mortality.xlsx", mode = "wb")
+orig <- read_excel("plague-mortality.xlsx", sheet = "data")
 
 
 d1 <- orig %>%
@@ -137,7 +138,7 @@ unlink("0114-tmp-small", recursive = TRUE)
 dir.create("0114-tmp-small")
 
 for(i in 1:max(d3_t$.frame)){
-  png(paste0("0114-tmp-small/", i + 10000, ".png"), 1000, 500, res = 100)  
+  png(paste0("0114-tmp-small/", i + 10000, ".png"), 1000, 500 , res = 100)  
   the_data <- filter(d3_t, .frame == i)
   the_title <- paste("Deaths from", the_data[1, "agent"], "in", the_data[1, "place_date"])
   

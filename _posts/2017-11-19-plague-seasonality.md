@@ -8,7 +8,7 @@ tag:
    - Animations
    - R
 description: Playing around with polishing graphics, including an animation, of the seasonality of plague deaths in medieval Europe, early modern Europe, and nineteenth century India and China.
-image: /img/0114-plague-deaths.gif
+image: /img/0114-plague-deaths-small.gif
 socialimage: https:/freerangestats.info/img/0114-proportions.png
 category: R
 ---
@@ -54,7 +54,7 @@ This is starting to look better.
 
 While I think it was worth while aggregating the deaths in those small medieval towns and villages to get a less cluttered plot, it does lose some lovely granular detail.  Did you know for instance that the medieval Welsh town of Abergwillar is completely invisible on the internet other than in discussion of the plague in 1349?  One way around this problem of longitudinal data where we have a time series for many cases, themselves of some interest, is to animate through the cases.  This also gave me a chance to use Thomas Pedersen's handy [tweenr](https://github.com/thomasp85/tweenr) R package to smooth the transitions between each case study.
 
-<img src='/img/0114-plague-deaths.gif' width = '100%'>
+<img src='/img/0114-plague-deaths-small.gif' width = '100%'>
 
 Note how I've re-used the country colour palette, and used the extra visual space given by spreading facets out over time (in effect) to add some additional contextual information, like the latitude of each location.
 
