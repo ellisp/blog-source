@@ -17,14 +17,14 @@ parties <- c(None = "grey50", Federalist = "black", `Democratic-Republican` = "d
 
 
 # originally copied this from http://abcnews.go.com/Politics/full-text-president-donald-trumps-inauguration-speech/story?id=44915821
-trump <- paste(readLines("https://raw.githubusercontent.com/ellisp/ellisp.github.io/source/data/trump_inauguration.txt"),
+trump <- paste(readLines("https://raw.githubusercontent.com/ellisp/blog-source/source/data/trump_inauguration.txt"),
                collapse = " ")
 trump_df <- data_frame(fulltext = trump,
                        inauguration = "2017-Trump")
 
-inaugural <- data_frame(fulltext = data_char_inaugural,
-                        inauguration = names(data_char_inaugural)) %>%
-   rbind(trump_df) %>%
+inaugural <- data_frame(fulltext = data_corpus_inaugural,
+                        inauguration = names(data_corpus_inaugural)) %>%
+   #rbind(trump_df) %>%
    mutate(year = as.numeric(str_sub(inauguration, 1, 4)),
           president = str_sub(inauguration, start = 6)) %>%
    unnest_tokens(word, fulltext, token = "words") %>%
@@ -60,7 +60,7 @@ inaugs <- unique(inaugural$inauguration)
 
 # these were originally sourced from http://www.enchantedlearning.com/history/us/pres/list.shtml and re-typed
 
-presidents <- read.csv("https://raw.githubusercontent.com/ellisp/ellisp.github.io/source/data/presidents.csv",
+presidents <- read.csv("https://raw.githubusercontent.com/ellisp/blog-source/refs/heads/master/data/presidents.csv",
                        skip = 3, stringsAsFactors = FALSE) %>%
    filter(!is.na(year)) %>%
    select(inauguration, party)
@@ -103,7 +103,8 @@ dev.off()
 #===============wordcloud by unique words for each speech============
 # ok analysis of distinct words at http://www.vocativ.com/394280/first-words-inaugural-address-trump-break-tradition/
 # analysis of most common words at https://qz.com/889611/the-most-frequently-used-words-in-donald-trumps-inauguration-speech-and-every-previous-one/
-
+library(magrittr)
+library(tm)
 set.seed(123)
 svg("../img/0080-unique-words.svg", 12, 9)
 par(family = "myfont", bg = "black", mfrow = c(2, 2))
@@ -126,8 +127,8 @@ dev.off()
 
 #=================wordcloud by tf-idf=================
 
-Cairo::CairoPDF("../img/0080-distinctive-presid-words.pdf", 12, 12)
-setwd("C:/temp")
+cairo_pdf(here("img/0080-distinctive-presid-words.pdf"), 12, 12)
+
 for(i in 1:length(inaugs)){
 
    the_party <- presidents[presidents$inauguration == inaugs[[i]], "party"]   
@@ -140,10 +141,7 @@ for(i in 1:length(inaugs)){
       arrange(tf_idf) %>%
       mutate(fading_colour = palfun(80))
    
-   # Uncomment next line if making PNG frames for a GIF
-   # png(paste0(inaugs[[i]], ".png"), 1200, 1200, res = 100)
-   showtext.opts(dpi = 100)
-   par(family = "myfont")
+   par(family = "Roboto")
    wordcloud(the_data$word, 
              freq = the_data$tf_idf * max(the_data$tf_idf)* 50, 
              colors = the_data$fading_colour,
@@ -153,60 +151,8 @@ for(i in 1:length(inaugs)){
              random.order = FALSE, random.color = FALSE, rot.per = 0)
    title(main = inaugs[[i]])
    grid.text(0.5, 0.05, label = "Most distinctive words used in US Presidential inauguration speeches",
-             gp = gpar(fontfamily = "myfont", color = "grey50"))
-   # Uncomment next line if making PNG frames for a GIF
-   # dev.off()
+             gp = gpar(fontfamily = "Roboto", color = "grey50"))
 }
 dev.off()
 
-system('magick -loop 0 -delay 200 *.png "distinctive-presid-words.gif"')
 
-# move the asset over to where needed for the blog.  This is specific to my folder structure.
-file.copy("distinctive-presid-words.gif", paste0(projdir, "/../img/0080-distinctive-presid-words.gif"), overwrite = TRUE)
-
-
-setwd(projdir)
-
-
-
-#================Three most distinctive words==============
-# don't think I'll use this
-words %>%
-   mutate(inauguration = gsub("-", " ", inauguration)) %>%
-   group_by(inauguration) %>%
-   arrange(desc(tf_idf)) %>%
-   slice(1:3) %>%
-   mutate(order = factor(1:3, 
-                         labels = c("Most distinctive word", "Second most distinctive word", 
-                                    "Third most distinctive word"))) %>%
-   ungroup() %>%
-   arrange(order, inauguration) %>%
-   mutate(alternating = factor(rep(1:2, length.out = n()))) %>%
-   ggplot(aes(x = count, y = inauguration, label = word, colour = alternating)) +
-   geom_text(hjust = 0.5) +
-   facet_wrap(~order, nrow = 1) +
-   ggtitle("The most distinctive word from each President's inauguration speech") +
-   xlim(-5, 35) +
-   scale_colour_manual(values = c("darkgreen", "black")) +
-   labs(x = "Number of times word used", y = "")  +
-   theme(legend.position = "none")
-
-#============save PNG versions=========
-setwd("../img")
-files <- list.files()
-files <- files[grepl("^0080.+svg$", files)]
-for(i in files){
-   output <- gsub("svg$", "png", i)
-   cmd <- paste0('\"C:\\Program Files\\ImageMagick-7.0.2-Q16\\magick\"', " ", i, " ", output)
-   system(cmd)
-   
-}
-setwd("../_working")
-
-#=====checks==
-words %>%
-   filter(inauguration == "2017-Trump") %>%
-   mutate(prop = round(count / sum(count) * 100, 2)) %>%
-   arrange(desc(prop)) %>%
-   select(word, count, prop, total_count) %>% 
-   summarise(prop = sum(prop), count = sum(count))
