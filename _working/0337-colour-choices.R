@@ -6,9 +6,12 @@ setwd(here::here("_working"))
 # highest colour left. If this doesn't work, I try again with them in another
 # random order, trying more random sequences of people depending on how many
 # people there are before giving up.
+
+colour_choices <- 15
+
 run_sim <- function(
     people = LETTERS[1:10],
-    colours = 1:30,
+    colours = 1:colour_choices,
     prob = rep(1, length(colours)),
     num_preferences = 4,
     number_sequence_tries = length(people)
@@ -69,7 +72,7 @@ run_sim(num_preferences = 2)
 
 run_reallocation_sim <- function(
     people = LETTERS[1:10],
-    colours = 1:30,
+    colours = 1:colour_choices,
     prob = rep(1, length(colours)),
     num_preferences = 4
 ) {
@@ -82,7 +85,7 @@ run_reallocation_sim <- function(
             colour = sample(
                 colours,
                 size = num_preferences,
-                prob = rep(1 / length(colours), length(colours)),
+                prob = prob,
                 replace = FALSE
             )
         ) |>
@@ -138,7 +141,7 @@ run_reallocation_sim(num_preferences = 2)
 # interested enough to do this.
 
 # Case when everyone quite strongly prefers the top 4 colours:
-unequal_probs <- c(5, 4, 4, 4, rep(1, 26))
+unequal_probs <- c(5, 4, 4, 4, rep(1, colour_choices - 4))
 
 results <- expand_grid(pref = 1:5, rep = 1:100) |>
     mutate(
