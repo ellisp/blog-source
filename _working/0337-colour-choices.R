@@ -1,5 +1,24 @@
+# Script tries a few different ways of allocating a fixed number (say 15) of
+# colours to 10 people, one colour per person, having first asked the people to
+# set preferences for which colours they would accept. One approach tries to
+# give people thieer highest reamining allocation, suffling the order we go
+# through people. This is not guaranteed to find a solution, but does give
+# weight to the order of people's preferences. A second approach is guaranteed
+# to find a combination of colours maximising preferences but doesn't necessarily maximise satisfaction.
+
+
+#---------------------set up-------------------
 library(tidyverse)
-setwd(here::here("_working"))
+library(furrr)
+
+# parallel processing, five different worker sessions for each number of preferences we're going to try later
+plan(multisession, workers = 5)
+
+
+setwd(here::here("_working")) # specific to my blog-setup, delete in actual blog post
+
+
+#------------------randomised greedy algorithm-----------
 
 # This was my first go at solving this problem by randomised greedy algorithm
 # with multiple restarts.  I put the people in random order, give them the
@@ -7,6 +26,8 @@ setwd(here::here("_working"))
 # random order, trying more random sequences of people depending on how many
 # people there are before giving up.
 
+# this approach tries to give people their highest available prefernece, while
+# trying different orderings to minise failures:
 colour_choices <- 15
 
 run_sim <- function(
@@ -68,7 +89,12 @@ run_sim(num_preferences = 2)
 #-----------better approach--------- the above method depends on the sequence
 # that we try people, and shuffles them around to see if a sequence can be found
 # that works. A better way is to potentially reallocate colours even after they
-# have been allocated
+# have been allocated. Note: Copilot authored this function based on my example
+# above (but I checked it and enhanced as the ambition of this experiment grew)
+
+# This approach minimiseds failures, without taking into account the actual
+# preferences. It might bive people their third or fourth course even if another
+# solution would give more people their first choice.
 
 run_reallocation_sim <- function(
     people = LETTERS[1:10],
@@ -142,31 +168,45 @@ run_reallocation_sim(num_preferences = 2)
 
 # Case when everyone quite strongly prefers the top 4 colours:
 unequal_probs <- c(5, 4, 4, 4, rep(1, colour_choices - 4))
+very_unequal_probs <- c(20, 15, 10, 10, rep(1, colour_choices - 4))
 
-results <- expand_grid(pref = 1:5, rep = 1:100) |>
-    mutate(
-        num_failed_m1 = NA,
-        num_failed_m2 = NA,
-        num_failed_m1_ue = NA,
-        num_failed_m2_ue = NA
-    )
+# 5 different parallel sessions, one for each number of preferenes (p):
+results <- future_map_dfr(1:5, function(p) {
 
-for (i in 1:nrow(results)) {
-    results[i, ]$num_failed_m1 <- run_sim(
-        num_preferences = results[i, ]$pref
-    )
-    results[i, ]$num_failed_m2 <- run_reallocation_sim(
-        num_preferences = results[i, ]$pref
-    )
-    results[i, ]$num_failed_m1_ue <- run_sim(
-        num_preferences = results[i, ]$pref,
+    # 10,000 reps:
+  map_dfr(1:1000, function(r) {
+
+    tibble(
+      pref = p,
+      rep = r,
+
+      # equal probabilities/preferences for all colours
+      num_failed_m1 = run_sim(num_preferences = p),
+      num_failed_m2 = run_reallocation_sim(num_preferences = p),
+      
+      # Unequal probabilities:
+      num_failed_m1_ue = run_sim(
+        num_preferences = p,
         prob = unequal_probs
-    )
-    results[i, ]$num_failed_m2_ue <- run_reallocation_sim(
-        num_preferences = results[i, ]$pref,
+      ),
+      num_failed_m2_ue = run_reallocation_sim(
+        num_preferences = p,
         prob = unequal_probs
+      ),
+      
+      # Very unequal probabilities:
+      num_failed_m1_vue = run_sim(
+        num_preferences = p,
+        prob = very_unequal_probs
+      ),
+      num_failed_m2_vue = run_reallocation_sim(
+        num_preferences = p,
+        prob = very_unequal_probs
+      )
     )
-}
+  })
+
+}, .options = furrr_options(seed = TRUE))
 
 results |>
     group_by(pref) |>
@@ -174,5 +214,10 @@ results |>
         prop_failed_1 = mean(num_failed_m1 > 0),
         prop_failed_2 = mean(num_failed_m2 > 0),
         prop_failed_1_ue = mean(num_failed_m1_ue > 0),
-        prop_failed_2_ue = mean(num_failed_m2_ue > 0)
+        prop_failed_2_ue = mean(num_failed_m2_ue > 0),
+        prop_failed_1_vue = mean(num_failed_m1_vue > 0),
+        prop_failed_2_vue = mean(num_failed_m2_vue > 0),
     )
+
+# shut down workers
+plan(sequential)
