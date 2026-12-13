@@ -49,13 +49,14 @@ run_sim <- function(
             )
         )
 
-    chosen <- set_names(rep(NA_integer_, length(people)), people)
-    best_result <- length(chosen)
+    best_result <- length(people)
 
     # we'll try a number of different random orderings of people to find a solution
     for (j in 1:number_sequence_tries) {
         if (best_result > 0) {
-            # reset allocations of colours to people
+            # reset allocations of colours to people. Named vector of people's
+            # allocated colours chosen for them (each element named after the
+            # person)
             chosen <- set_names(rep(NA_integer_, length(people)), people)
 
             # sort the people in random order
@@ -235,13 +236,13 @@ p <- sum_results |>
             "With reallocation"
         ),
         probabilities = case_when(
-            grepl("_ue$", variable) ~ "Correlated preferences",
-            grepl("_vue$", variable) ~ "Very collerated preferences",
-            TRUE ~ "Simple random preferences"
+            grepl("_ue$", variable) ~ "Concentrated preferences",
+            grepl("_vue$", variable) ~ "Very concentrated preferences",
+            TRUE ~ "Uniform preferences"
         )
     ) |>
     mutate(
-        probabilities = fct_relevel(probabilities, "Simple random preferences")
+        probabilities = fct_relevel(probabilities, "Uniform preferences")
     ) |>
     ggplot(aes(x = pref, y = value)) +
     facet_grid(algorithm ~ probabilities) +
@@ -256,3 +257,5 @@ p <- sum_results |>
     )
 
 frs::svg_png(p, "../img/0337-bar-chart", w = 9, h = 6)
+
+knitr::kable(sum_results) |> writeClipboard()
