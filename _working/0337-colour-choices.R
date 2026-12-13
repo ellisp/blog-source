@@ -6,15 +6,16 @@
 # weight to the order of people's preferences. A second approach is guaranteed
 # to find a combination of colours maximising preferences but doesn't necessarily maximise satisfaction.
 
-
 #---------------------set up-------------------
 library(tidyverse)
+library(glue)
 library(furrr)
 
 # parallel processing, five different worker sessions for each number of preferences we're going to try later
 plan(multisession, workers = 5)
 
-
+setwd(here::here())
+source(".Rprofile")
 setwd(here::here("_working")) # specific to my blog-setup, delete in actual blog post
 
 
@@ -82,15 +83,17 @@ run_sim <- function(
     return(best_result)
 }
 
+set.seed(124)
+run_sim(num_preferences = 1)
+run_sim(num_preferences = 4)
 
-run_sim(num_preferences = 2)
 
-
-#-----------better approach--------- the above method depends on the sequence
-# that we try people, and shuffles them around to see if a sequence can be found
-# that works. A better way is to potentially reallocate colours even after they
-# have been allocated. Note: Copilot authored this function based on my example
-# above (but I checked it and enhanced as the ambition of this experiment grew)
+#-----------better approach---------
+#  the above method depends on the sequence that we try people, and shuffles
+# them around to see if a sequence can be found that works. A better way is to
+# potentially reallocate colours even after they have been allocated. Note:
+# Copilot authored this function based on my example above (but I checked it and
+# enhanced as the ambition of this experiment grew)
 
 # This approach minimiseds failures, without taking into account the actual
 # preferences. It might bive people their third or fourth course even if another
@@ -171,44 +174,45 @@ unequal_probs <- c(5, 4, 4, 4, rep(1, colour_choices - 4))
 very_unequal_probs <- c(20, 15, 10, 10, rep(1, colour_choices - 4))
 
 # 5 different parallel sessions, one for each number of preferenes (p):
-results <- future_map_dfr(1:5, function(p) {
+results <- future_map_dfr(
+    1:5,
+    function(p) {
+        # 1,000 reps:
+        map_dfr(1:1000, function(r) {
+            tibble(
+                pref = p,
+                rep = r,
 
-    # 10,000 reps:
-  map_dfr(1:1000, function(r) {
+                # equal probabilities/preferences for all colours
+                num_failed_m1 = run_sim(num_preferences = p),
+                num_failed_m2 = run_reallocation_sim(num_preferences = p),
 
-    tibble(
-      pref = p,
-      rep = r,
+                # Unequal probabilities:
+                num_failed_m1_ue = run_sim(
+                    num_preferences = p,
+                    prob = unequal_probs
+                ),
+                num_failed_m2_ue = run_reallocation_sim(
+                    num_preferences = p,
+                    prob = unequal_probs
+                ),
 
-      # equal probabilities/preferences for all colours
-      num_failed_m1 = run_sim(num_preferences = p),
-      num_failed_m2 = run_reallocation_sim(num_preferences = p),
-      
-      # Unequal probabilities:
-      num_failed_m1_ue = run_sim(
-        num_preferences = p,
-        prob = unequal_probs
-      ),
-      num_failed_m2_ue = run_reallocation_sim(
-        num_preferences = p,
-        prob = unequal_probs
-      ),
-      
-      # Very unequal probabilities:
-      num_failed_m1_vue = run_sim(
-        num_preferences = p,
-        prob = very_unequal_probs
-      ),
-      num_failed_m2_vue = run_reallocation_sim(
-        num_preferences = p,
-        prob = very_unequal_probs
-      )
-    )
-  })
+                # Very unequal probabilities:
+                num_failed_m1_vue = run_sim(
+                    num_preferences = p,
+                    prob = very_unequal_probs
+                ),
+                num_failed_m2_vue = run_reallocation_sim(
+                    num_preferences = p,
+                    prob = very_unequal_probs
+                )
+            )
+        })
+    },
+    .options = furrr_options(seed = TRUE)
+)
 
-}, .options = furrr_options(seed = TRUE))
-
-results |>
+sum_results <- results |>
     group_by(pref) |>
     summarise(
         prop_failed_1 = mean(num_failed_m1 > 0),
@@ -221,3 +225,34 @@ results |>
 
 # shut down workers
 plan(sequential)
+
+p <- sum_results |>
+    gather(variable, value, -pref) |>
+    mutate(
+        algorithm = ifelse(
+            grepl("_1", variable),
+            "Randomised greedy",
+            "With reallocation"
+        ),
+        probabilities = case_when(
+            grepl("_ue$", variable) ~ "Correlated preferences",
+            grepl("_vue$", variable) ~ "Very collerated preferences",
+            TRUE ~ "Simple random preferences"
+        )
+    ) |>
+    mutate(
+        probabilities = fct_relevel(probabilities, "Simple random preferences")
+    ) |>
+    ggplot(aes(x = pref, y = value)) +
+    facet_grid(algorithm ~ probabilities) +
+    geom_col() +
+    labs(
+        x = "Number of preferred colours people are required to state",
+        y = "Probability of someone missing out on all their preferred colours",
+        title = "Bipartite matching simulation results - probability of failing to find a solution",
+        subtitle = glue(
+            "Allocating one colour out of {colour_choices} to each of 10 people, given a varying number of preferences allowed per person."
+        )
+    )
+
+frs::svg_png(p, "../img/0337-bar-chart", w = 9, h = 6)
