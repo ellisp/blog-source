@@ -249,6 +249,17 @@ write_csv(activity, out_file)
 message("Per-follower results written to ", out_file)
 
 
+#------------further exploration----------------
+
+activity |> 
+  mutate(active_c = ifelse(active, "Active" , "Inactive")) |> 
+  ggplot(aes(x = follows_count, y = followers_count)) +
+  facet_wrap(~active_c) +
+  geom_point()+
+  geom_smooth(colour = "steelblue") +
+  scale_x_log10(label = comma) +
+  scale_y_log10(label = comma)
+
 #-------------trouble shooting-------------
 
 did <- followers$did[1]
