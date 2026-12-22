@@ -8,7 +8,7 @@ tag:
    - WorkRelated
 description: Some Pacific countries have dramatically more of "their" people living overseas than in the origin country. And some don't. 
 image: /img/0313-diaspora-bar.svg
-socialimage: https:/freerangestats.info/img/0313-diaspora-bar.png
+socialimage: https://freerangestats.info/img/0313-diaspora-bar.png
 category: R
 ---
 

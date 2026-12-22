@@ -9,7 +9,7 @@ tag:
    - WorkRelated
 description: A chart of petrol ('gasoline') prices in the USA and New Zealand since 2004 to now. Petrol is more expensive in New Zealand than the USA&mdash;around US$7 per gallon in fact.
 image: /img/0329-nz-us-petrol-from-2004.svg
-socialimage: https:/freerangestats.info/img/0329-nz-us-petrol-from-2004.png
+socialimage: https://freerangestats.info/img/0329-nz-us-petrol-from-2004.png
 category: R
 ---
 

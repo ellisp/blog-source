@@ -7,7 +7,7 @@ tag:
    - Distributions
 description: Modern wars on average last longer than a year, but the distribution is very right-skewed. Conditional on a war lasting 74 days and with no information available other than past durations, the median total duration is 261 days, and an 80% prediction interval would be (95, 1,752) days.
 image: /img/0321-cumulative-density.svg
-socialimage: https:/freerangestats.info/img/0321-cumulative-density.png
+socialimage: https://freerangestats.info/img/0321-cumulative-density.png
 category: R
 ---
 

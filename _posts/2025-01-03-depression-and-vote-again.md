@@ -10,7 +10,7 @@ tag:
    - Economics
 description: I expand on my last post, to see if the relationship between depression and voting for Trump at county-level persists when you control for the racial composition of counties (it doesn't).
 image: /img/0286c-partials.png
-socialimage: https:/freerangestats.info/img/0286c-partials.png
+socialimage: https://freerangestats.info/img/0286c-partials.png
 category: R
 ---
 

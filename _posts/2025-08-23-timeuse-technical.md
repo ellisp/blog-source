@@ -7,7 +7,7 @@ tag:
    - DataFromTheWeb
 description: A few specific notes on technical issues relating to a previous post. On drawing network graphs with different coloured edges; modelling strategy; different specifications of models; and accessing UN SDG and gender inequality data.
 image: /img/0290-compare-ti-and-s.png
-socialimage: https:/freerangestats.info/img/0290-compare-ti-and-s.png
+socialimage: https://freerangestats.info/img/0290-compare-ti-and-s.png
 category: R
 ---
 

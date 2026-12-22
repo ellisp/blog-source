@@ -2,7 +2,7 @@
 layout: narrowwithcomments
 title: Monitoring the 2026 fuel crisis
 image: /fuel-crisis/us-crude-from2020-01-01-latest.svg
-socialimage: https:/freerangestats.info/fuel-crisis/us-crude-from2020-01-01-latest.png
+socialimage: https://freerangestats.info/fuel-crisis/us-crude-from2020-01-01-latest.png
 ---
 
 ## Welcome

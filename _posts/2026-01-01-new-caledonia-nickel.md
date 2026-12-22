@@ -9,7 +9,7 @@ tag:
    - Timeseries
 description: Accessing data and drawing charts for nickel exports from New Caledonia, and world nickel prices, from 2008 to 2025. 
 image: /img/0310-both.svg
-socialimage: https:/freerangestats.info/img/0310-both.png
+socialimage: https://freerangestats.info/img/0310-both.png
 category: R
 ---
 Just a brief blog post that effectively is jotting down some thoughts and sources on New Caledonian nickel exports. 

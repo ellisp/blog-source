@@ -8,7 +8,7 @@ tag:
    - WorkRelated
 description: Population pyramids for Pacific countries, one or two at a time. I use these to highlight contrasts between two coral atoll nations, one of which has free movement to a large, rich country, and one of which doesn't. 
 image: /img/0314-kiribati-marshalls-freex.svg
-socialimage: https:/freerangestats.info/img/0314-kiribati-marshalls-freex.png
+socialimage: https://freerangestats.info/img/0314-kiribati-marshalls-freex.png
 category: R
 ---
 

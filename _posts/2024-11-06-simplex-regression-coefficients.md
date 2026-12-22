@@ -8,7 +8,7 @@ tag:
    - Transformations
 description: I compare some different ways of forcing the coefficients in a regression to form a simplex, all greater than zero and adding up to exactly one. Two methods - quadratic programming, and explicit modelling of the coefficients from a Dirichlet distribution - give essentially identical results that match the data generating process well.
 image: /img/0281b-pairs.svg
-socialimage: https:/freerangestats.info/img/0281b-pairs.png
+socialimage: https://freerangestats.info/img/0281b-pairs.png
 category: R
 ---
 

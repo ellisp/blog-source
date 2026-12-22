@@ -9,7 +9,7 @@ tag:
    - Visualisation
 description: Visualising income inequality social tables as a scatter plot rather than a dual axis bar/line plot. I use examples from eighteenth and nineteenth century France, England and Wales drawing on Branko Milanovic's <i>Visions of Inequality</i> 2023 publication. 
 image: /img/0311-quesnay-scatter.svg
-socialimage: https:/freerangestats.info/img/0311-quesnay-scatter.png
+socialimage: https://freerangestats.info/img/0311-quesnay-scatter.png
 category: R
 ---
 I recently read Branko Milanovic's 2023 book, [*Visions of Inequality: from the French Revolution to the Cold War*](https://www.goodreads.com/book/show/194208539-visions-of-inequality) and gave it five stars. The bulk of the book is an excellent critical look at the views of six major economic thinkers&mdash;Quesnay, Smith, Ricardo, Marx, Pareto and Kuznets&mdash;on economic inequality. Even though the first four of these (yes, even Marx) wrote little directly on inequality narrowly defined, their class-based approach to understanding the economy has critical implications for the subject.

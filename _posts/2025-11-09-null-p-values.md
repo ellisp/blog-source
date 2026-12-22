@@ -8,7 +8,7 @@ tag:
    - Simulations
 description: p-values under the null hypothesis do not necessarily have a uniform distribution.
 image: /img/0299-histogram-sig-only-1e+05.png
-socialimage: https:/freerangestats.info/img/0299-histogram-sig-only-1e+05.png
+socialimage: https://freerangestats.info/img/0299-histogram-sig-only-1e+05.png
 category: R
 ---
 

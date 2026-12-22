@@ -7,7 +7,7 @@ tag:
    - Reproducibility
 description: Some more comprehensive simulations of what happens to 'fragile' <i>p</i> values (those between 0.01 and 0.05), when the actual power differs from the minimum detectable difference that an 80% power calculation was depended upon to set the sample size.
 image: /img/0296-lines.svg
-socialimage: https:/freerangestats.info/img/0296-lines.png
+socialimage: https://freerangestats.info/img/0296-lines.png
 category: R
 ---
 

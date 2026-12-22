@@ -7,7 +7,7 @@ tag:
    - Distributions
 description: Bias-corrected and adjusted bootstrap does an ok job at confidence intervals of the mean  from some example skewed distributions. Better than does relying on the traditional methods of just assuming normality from the central limit theorem. But for particularly awkward distributions, sample sizes are still needed in the thousands to get coverage that resembles the claimed coverage.
 image: /img/0333-sims-results.svg
-socialimage: https:/freerangestats.info/img/0333-sims-results.png
+socialimage: https://freerangestats.info/img/0333-sims-results.png
 category: R
 ---
 

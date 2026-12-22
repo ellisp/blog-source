@@ -8,7 +8,7 @@ tag:
    - Demography
 description: I polish up some visualisations of demographic trends in the Pacific.
 image: /img/0271-aging-linechart.svg
-socialimage: https:/freerangestats.info/img/0271-aging-linechart.png
+socialimage: https://freerangestats.info/img/0271-aging-linechart.png
 category: R
 ---
 

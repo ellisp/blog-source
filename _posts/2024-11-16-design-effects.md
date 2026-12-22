@@ -8,7 +8,7 @@ tag:
    - Tools
 description: I look at the two different sorts of design effects that Stata will report for estimates from sub-populations of a complex survey, which vary depending on whether or not the hypothetical simple random sample we are comparing the complex survey to has the same sub-population sample sizes as the actual sample.
 image: /img/0263-scatter.svg
-socialimage: https:/freerangestats.info/img/0263-scatter.png
+socialimage: https://freerangestats.info/img/0263-scatter.png
 category: R
 ---
 

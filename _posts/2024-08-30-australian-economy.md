@@ -8,7 +8,7 @@ tag:
    - DataFromTheWeb
 description: I draw some quick charts of Australian economic indicators and ponder the implications. A ratio of two indexes can be a useful part of exploratory analysis.
 image: /img/0275-inc-exp-gdp-2014.svg
-socialimage: https:/freerangestats.info/img/0275-inc-exp-gdp-2014.png
+socialimage: https://freerangestats.info/img/0275-inc-exp-gdp-2014.png
 category: R
 ---
 A few months Michael Read of the Australian Financial Review published a chart showing real household income in Australia plummetting, relative to the OECD, since late 2021. A version of this [drifted across my social media feed](https://mastodon.social/@andyjennings@aus.social/113020422083231612) and interested me. 

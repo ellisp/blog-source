@@ -11,7 +11,7 @@ tag:
    - WorkRelated
 description: How to produce an animation of demographic patterns in Pacific island countries and territories from 1950 to 2050, in just a few lines of code.
 image: /img/0291-pac_pyramids.gif
-socialimage: https:/freerangestats.info/img/0291-pac_pyramids.gif
+socialimage: https://freerangestats.info/img/0291-pac_pyramids.gif
 category: R
 ---
 

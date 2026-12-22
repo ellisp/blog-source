@@ -9,7 +9,7 @@ tag:
    - Health
 description: I familiarise myself with the Australian Bureau of Statistics' statistical Standard on sex and gender, and play around with some data from the Australian General Social Survey that has outputs reported by persons' sexual orientation.
 image: /img/0278-lollipops.svg
-socialimage: https:/freerangestats.info/img/0278-lollipops.png
+socialimage: https://freerangestats.info/img/0278-lollipops.png
 category: R
 ---
 

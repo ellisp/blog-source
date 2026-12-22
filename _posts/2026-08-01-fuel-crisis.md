@@ -9,7 +9,7 @@ tag:
    - WorkRelated
 description: Code for an updateable chart of crude oil stocks for the USA as a whole; and a pointer to a new page I'm maintaining of up-to-date monitoring of the fuel crisis.
 image: /img/0327-us-crude-from2000-01-01.svg
-socialimage: https:/freerangestats.info/img/0327-us-crude-from2000-01-01.png
+socialimage: https://freerangestats.info/img/0327-us-crude-from2000-01-01.png
 category: R
 ---
 

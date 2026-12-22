@@ -10,7 +10,7 @@ tag:
    - Visualisation
 description: I draw some charts of GDP per capita growth from 1900 to 2023, for various countries, using data from the excellent Maddison Project in economic history at the Groningen Growth and Development Centre.
 image: /img/0326-India.svg
-socialimage: https:/freerangestats.info/img/0326-India.png
+socialimage: https://freerangestats.info/img/0326-India.png
 category: R
 ---
 I came across a chart of long term real gross domestic product per capita for Australia (1900 to about 2020) that had a couple of mistakes in its y axis scale and labelling. I wanted to see for myself what it should actually look like. 

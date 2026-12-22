@@ -7,7 +7,7 @@ tag:
    - Reproducibility
 description: What proportion of significant <i>p</i> values should be between 0.01 and 0.05? Turns out the answer is 'it depends'.
 image: /img/0295-fragile-diff.svg
-socialimage: https:/freerangestats.info/img/0295-fragile-diff.png
+socialimage: https://freerangestats.info/img/0295-fragile-diff.png
 category: R
 ---
 

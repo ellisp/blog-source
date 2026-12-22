@@ -6,7 +6,7 @@ tag:
    - Simulations
 description: I play around with 10 people having to be allocated a colour each out of 15 possible colours, if they are allowed to express a preference for a small number of colours. As people's preferences for a few colours are more concentrated it gets much harder to find a solution.
 image: /img/0337-bar-chart.svg
-socialimage: https:/freerangestats.info/img/0337-bar-chart.png
+socialimage: https://freerangestats.info/img/0337-bar-chart.png
 category: R
 ---
 

@@ -9,7 +9,7 @@ tag:
    - WorkRelated
 description: Pacific island countries have some of the highest dependencies in the world on remittance payments from overseas. 
 image: /img/0315-remittances-bar.svg
-socialimage: https:/freerangestats.info/img/0315-remittances-bar.png
+socialimage: https://freerangestats.info/img/0315-remittances-bar.png
 category: R
 ---
 

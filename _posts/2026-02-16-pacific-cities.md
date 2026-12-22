@@ -8,7 +8,7 @@ tag:
    - WorkRelated
 description: My best hasty effort at presenting the cities around the world with the most Pacific Islanders resident. 
 image: /img/0312-pacific-cities.svg
-socialimage: https:/freerangestats.info/img/0312-pacific-cities.png
+socialimage: https://freerangestats.info/img/0312-pacific-cities.png
 category: R
 ---
 

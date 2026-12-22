@@ -6,7 +6,7 @@ tag:
    - Timeseries
 description: UK has had a spurt of prime ministerial turnover in the past decade or so, but it's by no means unprecedented. I download data from Wikipedia and try several ways to visualise that turnover.
 image: /img/0323-gantt.svg
-socialimage: https:/freerangestats.info/img/0323-gantt.png
+socialimage: https://freerangestats.info/img/0323-gantt.png
 category: R
 ---
 With the recent resignation announcement from United Kingdom (UK) Prime Minister Keir Starmer, there have been a flurry of people talking about how many UK prime ministers there have been in the past decade, short terms for prime ministers, and so on. I wanted a historical perspective and so grabbed the data from [Wikipedia](https://en.wikipedia.org/wiki/List_of_prime_ministers_of_the_United_Kingdom). Wikipedia has a convenient single table list of all of the UK prime ministers since the term began being used informally by Robert Walpole. Walpole was effectively prime minister of the Kingdom of Great Britain from 1721 onwards. 

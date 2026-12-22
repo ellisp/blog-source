@@ -9,7 +9,7 @@ tag:
    - DataFromTheWeb
 description: I rework an important and useful, but difficult to read, Haver Analytics graphic illustrating illustrating how disruption to Gulf oil exports could affect crude oil prices.
 image: /img/0335-lines.svg
-socialimage: https:/freerangestats.info/img/0335-lines.png
+socialimage: https://freerangestats.info/img/0335-lines.png
 category: R
 ---
 

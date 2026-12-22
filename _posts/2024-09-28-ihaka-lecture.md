@@ -4,7 +4,7 @@ title: Git, peer review, tests and toil
 date: 2024-09-28
 description: I was honoured to give the third and final Ihaka Lecture in the 2024 series. My talk had the theme "Making R work in government".
 image: /img/git-project-diagram-spc-themed.png
-socialimage: https:/freerangestats.info/img/git-project-diagram-spc-themed.png
+socialimage: https://freerangestats.info/img/git-project-diagram-spc-themed.png
 category: R
 ---
 

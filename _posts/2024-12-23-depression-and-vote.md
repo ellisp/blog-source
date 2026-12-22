@@ -10,7 +10,7 @@ tag:
    - Economics
 description: Multi-level modelling with spatial auto-correlation! I look at county level data on incidence of depression in 2020, and voting for Trump in the 2024 US Presidential election, and conclude that there's something there, but of course there are lots of potential explanations of what is behind the relationship.
 image: /img/0286-gam.png
-socialimage: https:/freerangestats.info/img/0286-gam.png
+socialimage: https://freerangestats.info/img/0286-gam.png
 category: R
 ---
 A [skeet floated across my Bluesky feed](https://bsky.app/profile/mchinn.bsky.social/post/3ldwkfv7uz22v) that looked at the cross-sectional relationship between incidence of depression in 2020 and voting for Trump in the 2024 Presidential election. The data in the skeet and immediate blog post was at state level, but the hypothesis of interest in an article that sparked all this was an individual one (are depressed people voting for Trump). I don't have the individual level microdata that might help explore the actual hypothesis, but I was surprised to see that the state-level regression had a significant evidence of an effect, and wondered if this would continue at the county level, which still has relatively accessible data.

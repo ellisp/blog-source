@@ -10,7 +10,7 @@ tag:
    - WorkRelated
 description: I have a quick look at the latest World Economic Outlook released by the IMF, with a particular eye on the economic growth forecasts for Pacific island countries. The Pacific countries that have had the biggest revision downwards in their growth prospects over the six months since the last Outlook are the three in the Compact of Free Association with USA (Palau, Marshall Islands, and Federated States of Micronesia), plus Fiji.
 image: /img/0288-pict-growth.png
-socialimage: https:/freerangestats.info/img/0288-pict-growth.png
+socialimage: https://freerangestats.info/img/0288-pict-growth.png
 category: R
 ---
 

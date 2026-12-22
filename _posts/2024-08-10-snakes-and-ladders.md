@@ -7,7 +7,7 @@ tag:
    - Animations
 description: When playing Snakes and Ladders with the common rules actually used, it is more complex than a simple mathematical model; I simulate games and put forward some findings that could be useful in a future high stakes Snakes and Ladders game. 
 image: /img/0130-snakes-and-ladders.gif
-socialimage: https:/freerangestats.info/img/0130-snakes-and-ladders.gif
+socialimage: https://freerangestats.info/img/0130-snakes-and-ladders.gif
 category: R
 ---
 

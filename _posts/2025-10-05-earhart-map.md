@@ -8,7 +8,7 @@ tag:
    - Spatial
 description: I draw a map of the Pacific showing the key locations associated with the disappearance of Amelia Earhart and Fred Noonan in 1937.
 image: /img/0307-map1.png
-socialimage: https:/freerangestats.info/img/0307-map1.png
+socialimage: https://freerangestats.info/img/0307-map1.png
 category: R
 ---
 

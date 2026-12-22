@@ -8,7 +8,7 @@ tag:
    - Transformations
 description: I draw maps of the largest settlements closest to the north pole and to the south pole, based on an idea by 'Brilliant Maps'. 
 image: /img/0274-most-south.png
-socialimage: https:/freerangestats.info/img/0274-most-south.png
+socialimage: https://freerangestats.info/img/0274-most-south.png
 category: R
 ---
 I stumbled across [this page by Brilliant Maps](https://brilliantmaps.com/no-settlement-further-north/?fbclid=IwY2xjawE2h7NleHRuA2FlbQIxMAABHdcWMCUYztUNNvniU4XJvlfREJo24ulRyp4qks8c_cWKOpwspzjYCXa4uQ_aem_hy058OxYQsPH_Ay_SX8t5Q) showing settlements with no larger settlement to their north. The author noted that Helsinki was omitted by error. I wanted to address that error, and as a resident of the southern half of the globe myself, to produce a similar map with relation to the south pole.

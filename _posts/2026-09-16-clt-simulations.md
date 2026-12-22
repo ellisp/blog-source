@@ -7,7 +7,7 @@ tag:
    - Distributions
 description: It takes a larger sample size than you might hope for the mean of a sample to have a distribution that's close enough to 'normal' for common inference methods to work.
 image: /img/0332-ad-stat.svg
-socialimage: https:/freerangestats.info/img/0332-ad-stat.png
+socialimage: https://freerangestats.info/img/0332-ad-stat.png
 category: R
 ---
 Frank Harrell made this [enlightening comment on BlueSky](https://bsky.app/profile/f2harrell.bsky.social/post/3mvdhe2ky522h) the other day:

@@ -9,7 +9,7 @@ tag:
    - WorkRelated
 description: Pacific island populations are shaped by people <i>movements</i>, more than is the case for most countries in the world. Ease of migration&mdash;because of history, culture or international agreements&mdash;has a critical impact on population size, growth and shape; and the fundamentals of the economy. 
 image: /img/0305-population-line.svg
-socialimage: https:/freerangestats.info/img/0305-population-line.png
+socialimage: https://freerangestats.info/img/0305-population-line.png
 category: R
 ---
 

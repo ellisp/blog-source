@@ -4,7 +4,7 @@ title: Prime numbers as sums of three squares.
 date: 2024-09-21
 description: I explore the number of ways to make a prime number as the sum of squares of three positive integers.
 image: /img/0280-primes-squares-k100.svg
-socialimage: https:/freerangestats.info/img/0280-primes-squares-k100.png
+socialimage: https://freerangestats.info/img/0280-primes-squares-k100.png
 category: R
 ---
 I was interested by a [LinkedIn post about the number 397](https://www.linkedin.com/posts/fermatslibrary_397-is-conjectured-to-be-the-largest-prime-activity-7242947116719915008-BRz7?utm_source=share&utm_medium=member_desktop):

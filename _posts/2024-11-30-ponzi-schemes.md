@@ -9,7 +9,7 @@ tag:
    - Distributions
 description: I write a function to simulate Ponzi schemes with various types of 'investor' growth, withdrawal rates, and extraction by the scammer / owner of the scheme.
 image: /img/0283-ponzi2.svg
-socialimage: https:/freerangestats.info/img/0263-ponzi2.png
+socialimage: https://freerangestats.info/img/0263-ponzi2.png
 category: R
 ---
 I recently read John Cox's 2018 book [Fast Money Schemes: Hope and Deception in Papua New Guinea](https://www.amazon.com/Fast-Money-Schemes-Deception-Framing/dp/0253025605) and gave it a rare (for me) five star rating. It's fascinating research into those involved in the [U-Vistract](https://en.wikipedia.org/wiki/U-Vistract) pyramid scheme. 
